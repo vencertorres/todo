@@ -1,0 +1,132 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+  max-width: 650px;
+  padding: 1rem;
+  margin: 0 auto;
+}
+
+input[type="text"] {
+  grid-column: 1 / -1;
+  border-radius: 6px;
+  font-size: 1.5rem;
+  color: inherit;
+  outline: none;
+  border: 1px solid #cfd5e2;
+  background-color: #fbfcfc;
+  padding: 0.8rem;
+  transition:
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+
+  &:focus {
+    background-color: #fff;
+    border-color: #0172ad;
+    box-shadow: 0px 0px 3px 2px #0172ad;
+  }
+}
+
+h2 {
+  font-weight: 100;
+  font-size: 2rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+.todo {
+  padding: 15px;
+  background: var(--bg);
+  border-radius: 5px;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  background-color: #fbfcfc;
+  box-shadow: 0px 0px 10px 0px rgba(64, 64, 64, 0.23);
+
+  &:not(:first-child) {
+    margin-top: 10px;
+  }
+
+  &[data-done="true"] {
+    opacity: 0.5;
+
+    span {
+      text-decoration: line-through;
+    }
+  }
+}
+
+label {
+  display: flex;
+  gap: 10px;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  accent-color: #7cb342;
+  border: 2px solid #cfd5e2;
+  border-radius: 50%;
+  width: 1.8em;
+  height: 1.8em;
+  margin: 0;
+  background-color: #fbfcfc;
+  outline: none;
+  transition:
+    border-color 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+
+  &:checked {
+    background-color: #7cb342;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='m9 20.42l-6.21-6.21l2.83-2.83L9 14.77l9.88-9.89l2.83 2.83z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 18px;
+    background-position: 50% 50%;
+    border-color: #7cb342;
+  }
+
+  &:focus {
+    border-color: #7cb342;
+    box-shadow: 0px 0px 0px 2px rgb(from #7cb342 r g b / 0.5);
+  }
+}
+
+input[type="checkbox"],
+label {
+  cursor: pointer;
+}
+
+button {
+  width: 1.8rem;
+  height: 1.8rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fbfcfc;
+  outline: none;
+  transition: background-color 0.2s ease-in-out;
+
+  &:hover,
+  &:focus {
+    background-color: #faeeeb;
+
+    .icon {
+      fill: #f06048;
+    }
+  }
+
+  .icon {
+    fill: #404040;
+    d: path(
+      "M6.4 19L5 17.6l5.6-5.6L5 6.4L6.4 5l5.6 5.6L17.6 5L19 6.4L13.4 12l5.6 5.6l-1.4 1.4l-5.6-5.6z"
+    );
+    transition: fill 0.2s ease-in-out;
+  }
+}
