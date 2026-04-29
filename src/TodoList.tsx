@@ -21,7 +21,6 @@ export default function TodoList({
         <li
           className="todo"
           key={todo.id}
-          data-done={todo.done}
           ref={(el) => {
             if (el) {
               itemsRef.current.set(todo.id, el);

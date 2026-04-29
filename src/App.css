@@ -52,12 +52,8 @@ ul {
     margin-top: 10px;
   }
 
-  &[data-done="true"] {
+  &:has(:checked) {
     opacity: 0.5;
-
-    span {
-      text-decoration: line-through;
-    }
   }
 }
 
@@ -88,6 +84,10 @@ input[type="checkbox"] {
     background-size: 18px;
     background-position: 50% 50%;
     border-color: #7cb342;
+  }
+
+  &:checked + span {
+    text-decoration: line-through;
   }
 
   &:focus {
